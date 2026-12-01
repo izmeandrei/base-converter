@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#05070d">
+    <title>Binary Calculator</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <canvas id="binary-rain" aria-hidden="true"></canvas>
+
+    <main>
+      <div class="card-meta">
+        <span class="brand-mark" aria-hidden="true">01</span>
+        <p class="eyebrow">Conversion engine</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>Ready</p>
+      </div>
+
+      <h1>Base Converter</h1>
+      <p class="intro">Convert decimal, hex, and color.</p>
+
+      <form id="converter-form" novalidate>
+        <div class="field-group">
+          <label for="mode">Mode</label>
+          <div class="select-wrap">
+            <select id="mode">
+              <option value="decimal">Decimal → binary + hex</option>
+              <option value="hex">Hex → decimal + binary</option>
+              <option value="color">Hex color → RGB</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="value" id="value-label">Decimal number</label>
+          <div class="field">
+            <input
+              type="text"
+              id="value"
+              inputmode="numeric"
+              enterkeyhint="go"
+              maxlength="20"
+              placeholder="e.g. 42"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="convert-hint"
+            >
+            <span class="field-unit" id="field-unit" aria-hidden="true">DEC</span>
+          </div>
+        </div>
+
+        <button type="submit">
+          <span>Convert</span>
+          <span class="button-code" aria-hidden="true">01</span>
+        </button>
+      </form>
+
+      <div class="output" id="output">
+        <div class="output-head">
+          <span class="output-label" id="output-label">Binary + hex</span>
+          <div class="output-meta">
+            <span class="swatch" id="swatch" aria-hidden="true" hidden></span>
+            <span class="output-state" id="output-state" aria-hidden="true">Idle</span>
+          </div>
+        </div>
+        <div class="result" id="result" aria-live="polite" aria-atomic="true">Waiting for input</div>
+      </div>
+
+      <p class="hint" id="convert-hint"><kbd>Enter</kbd> to convert</p>
+    </main>
+
+    <script src="background.js"></script>
+    <script src="converter.js"></script>
+  </body>
+</html>
